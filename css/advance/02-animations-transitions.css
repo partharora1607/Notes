@@ -1,0 +1,448 @@
+/**
+ * ============================================
+ * ANIMATIONS & TRANSITIONS - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - Transitions
+ * - Animations
+ * - Keyframes
+ * - Transform
+ * - Common Patterns
+ */
+
+/* ============================================
+   1. TRANSITIONS
+   ============================================ */
+
+/**
+ * Transition: Smooth change between states
+ * 
+ * Properties:
+ * - transition-property
+ * - transition-duration
+ * - transition-timing-function
+ * - transition-delay
+ */
+
+/* Basic Transition */
+.transition-basic {
+  transition: all 0.3s;
+}
+
+.transition-basic:hover {
+  background-color: blue;
+  color: white;
+}
+
+/* Transition Property */
+.transition-property {
+  transition-property: background-color;
+  transition-duration: 0.3s;
+}
+
+/* Transition Duration */
+.transition-fast {
+  transition: all 0.1s;
+}
+
+.transition-normal {
+  transition: all 0.3s;
+}
+
+.transition-slow {
+  transition: all 0.5s;
+}
+
+/* Transition Timing Function */
+.transition-linear {
+  transition: all 0.3s linear; /* Constant speed */
+}
+
+.transition-ease {
+  transition: all 0.3s ease; /* Default: slow-fast-slow */
+}
+
+.transition-ease-in {
+  transition: all 0.3s ease-in; /* Slow start */
+}
+
+.transition-ease-out {
+  transition: all 0.3s ease-out; /* Slow end */
+}
+
+.transition-ease-in-out {
+  transition: all 0.3s ease-in-out; /* Slow start and end */
+}
+
+.transition-cubic {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Transition Delay */
+.transition-delay {
+  transition: all 0.3s ease 0.2s; /* 0.2s delay */
+}
+
+/* Multiple Transitions */
+.transition-multiple {
+  transition: 
+    background-color 0.3s ease,
+    color 0.2s ease,
+    transform 0.4s ease;
+}
+
+/* ============================================
+   2. TRANSFORM
+   ============================================ */
+
+/**
+ * Transform: Modify element's appearance
+ * - Doesn't affect layout (no reflow)
+ * - Can be animated
+ */
+
+/* Translate (Move) */
+.translate-x {
+  transform: translateX(20px); /* Move right */
+}
+
+.translate-y {
+  transform: translateY(20px); /* Move down */
+}
+
+.translate {
+  transform: translate(20px, 30px); /* x, y */
+}
+
+.translate-3d {
+  transform: translate3d(20px, 30px, 10px); /* x, y, z */
+}
+
+/* Scale */
+.scale {
+  transform: scale(1.2); /* 120% size */
+}
+
+.scale-x {
+  transform: scaleX(1.5); /* Horizontal only */
+}
+
+.scale-y {
+  transform: scaleY(0.8); /* Vertical only */
+}
+
+.scale-xy {
+  transform: scale(1.2, 0.8); /* x, y */
+}
+
+/* Rotate */
+.rotate {
+  transform: rotate(45deg); /* Rotate 45 degrees */
+}
+
+.rotate-x {
+  transform: rotateX(45deg); /* 3D rotation */
+}
+
+.rotate-y {
+  transform: rotateY(45deg);
+}
+
+.rotate-z {
+  transform: rotateZ(45deg);
+}
+
+/* Skew */
+.skew {
+  transform: skew(10deg, 5deg); /* x, y */
+}
+
+.skew-x {
+  transform: skewX(10deg);
+}
+
+.skew-y {
+  transform: skewY(5deg);
+}
+
+/* Multiple Transforms */
+.transform-multiple {
+  transform: translate(20px, 30px) rotate(45deg) scale(1.2);
+}
+
+/* Transform Origin */
+.transform-origin {
+  transform-origin: top left;
+  transform: rotate(45deg);
+}
+
+/* ============================================
+   3. ANIMATIONS
+   ============================================ */
+
+/**
+ * Animation: More complex than transitions
+ * - Can have multiple keyframes
+ * - Can loop
+ * - Can have delays
+ */
+
+/* Basic Animation */
+.animate-basic {
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Animation Properties */
+.animate-duration {
+  animation-duration: 1s;
+}
+
+.animate-timing {
+  animation-timing-function: ease-in-out;
+}
+
+.animate-delay {
+  animation-delay: 0.5s;
+}
+
+.animate-iteration {
+  animation-iteration-count: 3; /* Repeat 3 times */
+}
+
+.animate-infinite {
+  animation-iteration-count: infinite; /* Loop forever */
+}
+
+.animate-direction {
+  animation-direction: alternate; /* Forward then reverse */
+}
+
+.animate-fill-mode {
+  animation-fill-mode: forwards; /* Keep final state */
+}
+
+/* Animation Shorthand */
+.animate-shorthand {
+  animation: slideIn 0.5s ease 0.2s 3 alternate forwards;
+  /* name duration timing delay iteration direction fill-mode */
+}
+
+/* ============================================
+   4. KEYFRAMES
+   ============================================ */
+
+/* Simple Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Multiple Keyframes */
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Complex Keyframes */
+@keyframes slideAndFade {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(50px);
+  }
+}
+
+/* ============================================
+   5. COMMON ANIMATIONS
+   ============================================ */
+
+/* Fade In */
+.fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Slide In */
+.slide-in-left {
+  animation: slideInLeft 0.5s ease;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Bounce */
+.bounce {
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+/* Pulse */
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Spin */
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Shake */
+.shake {
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+/* ============================================
+   6. HOVER EFFECTS
+   ============================================ */
+
+/* Hover Scale */
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.1);
+}
+
+/* Hover Rotate */
+.hover-rotate {
+  transition: transform 0.3s ease;
+}
+
+.hover-rotate:hover {
+  transform: rotate(5deg);
+}
+
+/* Hover Translate */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   7. SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Transitions: Smooth state changes
+ * 2. Transform: Move, scale, rotate, skew
+ * 3. Animations: Complex, multi-step
+ * 4. Keyframes: Define animation steps
+ * 5. Timing Functions: Control speed curve
+ * 6. Use transform for performance
+ * 7. Prefer transitions for simple changes
+ * 8. Use animations for complex sequences
+ * 
+ * BEST PRACTICES:
+ * - Use transform for animations (GPU accelerated)
+ * - Keep animations under 0.3s for UI
+ * - Use ease-out for entrances
+ * - Use ease-in for exits
+ * - Respect prefers-reduced-motion
+ * - Test performance
+ * 
+ * NEXT STEPS:
+ * - Learn CSS Variables
+ * - Understand Advanced Layouts
+ */

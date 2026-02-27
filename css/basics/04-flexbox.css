@@ -1,0 +1,633 @@
+/**
+ * ============================================
+ * CSS FLEXBOX - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - Flexbox Basics
+ * - Flex Container Properties
+ * - Flex Item Properties
+ * - Common Flexbox Patterns
+ * - Real-World Examples
+ */
+
+/* ============================================
+   1. FLEXBOX BASICS
+   ============================================ */
+
+/**
+ * Flexbox (Flexible Box Layout):
+ * 
+ * Purpose:
+ * - One-dimensional layout (row or column)
+ * - Distribute space among items
+ * - Align items flexibly
+ * - Handle responsive layouts easily
+ * 
+ * Two Main Components:
+ * 1. Flex Container (parent)
+ * 2. Flex Items (children)
+ */
+
+/* Basic Flex Container */
+.flex-container {
+  display: flex;
+}
+
+/* ============================================
+   2. FLEX CONTAINER PROPERTIES
+   ============================================ */
+
+/**
+ * FLEX-DIRECTION
+ * Controls the direction of flex items
+ */
+
+.flex-row {
+  display: flex;
+  flex-direction: row; /* Default: left to right */
+}
+
+.flex-row-reverse {
+  display: flex;
+  flex-direction: row-reverse; /* Right to left */
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column; /* Top to bottom */
+}
+
+.flex-column-reverse {
+  display: flex;
+  flex-direction: column-reverse; /* Bottom to top */
+}
+
+/**
+ * FLEX-WRAP
+ * Controls whether items wrap to new line
+ */
+
+.flex-nowrap {
+  display: flex;
+  flex-wrap: nowrap; /* Default: all items on one line */
+}
+
+.flex-wrap {
+  display: flex;
+  flex-wrap: wrap; /* Items wrap to new line */
+}
+
+.flex-wrap-reverse {
+  display: flex;
+  flex-wrap: wrap-reverse; /* Items wrap in reverse */
+}
+
+/**
+ * FLEX-FLOW (Shorthand)
+ * Combines flex-direction and flex-wrap
+ */
+
+.flex-flow {
+  display: flex;
+  flex-flow: row wrap; /* direction and wrap */
+}
+
+/**
+ * JUSTIFY-CONTENT
+ * Aligns items along main axis (horizontal in row, vertical in column)
+ */
+
+.justify-start {
+  display: flex;
+  justify-content: flex-start; /* Default: start of container */
+}
+
+.justify-end {
+  display: flex;
+  justify-content: flex-end; /* End of container */
+}
+
+.justify-center {
+  display: flex;
+  justify-content: center; /* Center of container */
+}
+
+.justify-between {
+  display: flex;
+  justify-content: space-between; /* Space between items */
+}
+
+.justify-around {
+  display: flex;
+  justify-content: space-around; /* Space around items */
+}
+
+.justify-evenly {
+  display: flex;
+  justify-content: space-evenly; /* Equal space everywhere */
+}
+
+/**
+ * ALIGN-ITEMS
+ * Aligns items along cross axis (vertical in row, horizontal in column)
+ */
+
+.align-stretch {
+  display: flex;
+  align-items: stretch; /* Default: stretch to fill */
+}
+
+.align-start {
+  display: flex;
+  align-items: flex-start; /* Start of cross axis */
+}
+
+.align-end {
+  display: flex;
+  align-items: flex-end; /* End of cross axis */
+}
+
+.align-center {
+  display: flex;
+  align-items: center; /* Center of cross axis */
+}
+
+.align-baseline {
+  display: flex;
+  align-items: baseline; /* Align to text baseline */
+}
+
+/**
+ * ALIGN-CONTENT
+ * Aligns wrapped lines (only works with flex-wrap: wrap)
+ */
+
+.align-content-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start; /* Lines at start */
+}
+
+.align-content-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end; /* Lines at end */
+}
+
+.align-content-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center; /* Lines centered */
+}
+
+.align-content-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-between; /* Space between lines */
+}
+
+.align-content-around {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-around; /* Space around lines */
+}
+
+.align-content-stretch {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: stretch; /* Lines stretch */
+}
+
+/* ============================================
+   3. FLEX ITEM PROPERTIES
+   ============================================ */
+
+/**
+ * FLEX-GROW
+ * How much item should grow relative to others
+ */
+
+.flex-grow-0 {
+  flex-grow: 0; /* Default: don't grow */
+}
+
+.flex-grow-1 {
+  flex-grow: 1; /* Grow to fill available space */
+}
+
+.flex-grow-2 {
+  flex-grow: 2; /* Grow twice as much as flex-grow: 1 */
+}
+
+/**
+ * FLEX-SHRINK
+ * How much item should shrink relative to others
+ */
+
+.flex-shrink-0 {
+  flex-shrink: 0; /* Don't shrink */
+}
+
+.flex-shrink-1 {
+  flex-shrink: 1; /* Default: can shrink */
+}
+
+/**
+ * FLEX-BASIS
+ * Initial size before growing/shrinking
+ */
+
+.flex-basis-auto {
+  flex-basis: auto; /* Default: based on content */
+}
+
+.flex-basis-200 {
+  flex-basis: 200px; /* Initial size 200px */
+}
+
+.flex-basis-50 {
+  flex-basis: 50%; /* Initial size 50% */
+}
+
+/**
+ * FLEX (Shorthand)
+ * Combines flex-grow, flex-shrink, flex-basis
+ * 
+ * Common Values:
+ * - flex: 1 (grow: 1, shrink: 1, basis: 0%)
+ * - flex: 0 1 auto (default)
+ * - flex: none (0 0 auto)
+ */
+
+.flex-1 {
+  flex: 1; /* flex: 1 1 0% */
+}
+
+.flex-auto {
+  flex: auto; /* flex: 1 1 auto */
+}
+
+.flex-none {
+  flex: none; /* flex: 0 0 auto */
+}
+
+.flex-custom {
+  flex: 2 1 200px; /* grow: 2, shrink: 1, basis: 200px */
+}
+
+/**
+ * ALIGN-SELF
+ * Overrides align-items for individual item
+ */
+
+.align-self-start {
+  align-self: flex-start;
+}
+
+.align-self-end {
+  align-self: flex-end;
+}
+
+.align-self-center {
+  align-self: center;
+}
+
+.align-self-stretch {
+  align-self: stretch;
+}
+
+.align-self-baseline {
+  align-self: baseline;
+}
+
+/**
+ * ORDER
+ * Changes visual order without changing HTML
+ */
+
+.order-1 {
+  order: 1; /* Appears after order: 0 */
+}
+
+.order-2 {
+  order: 2; /* Appears after order: 1 */
+}
+
+.order-negative {
+  order: -1; /* Appears before order: 0 */
+}
+
+/* ============================================
+   4. COMMON FLEXBOX PATTERNS
+   ============================================ */
+
+/* Centering Content (Horizontal and Vertical) */
+.center-content {
+  display: flex;
+  justify-content: center; /* Horizontal center */
+  align-items: center;     /* Vertical center */
+  height: 100vh;
+}
+
+/* Space Between Items */
+.space-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Equal Width Items */
+.equal-width {
+  display: flex;
+}
+
+.equal-width > * {
+  flex: 1; /* Each item takes equal space */
+}
+
+/* Sidebar Layout */
+.sidebar-layout {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  flex: 0 0 250px; /* Don't grow, don't shrink, 250px width */
+  background-color: #f0f0f0;
+}
+
+.main-content {
+  flex: 1; /* Takes remaining space */
+  padding: 20px;
+}
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #333;
+  color: white;
+}
+
+.navbar-logo {
+  flex: 0 0 auto;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Card Grid */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  flex: 1 1 300px; /* Grow, shrink, min 300px */
+  /* Items will wrap when less than 300px available */
+}
+
+/* Sticky Footer */
+.page-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-header {
+  flex: 0 0 auto;
+}
+
+.page-content {
+  flex: 1; /* Takes remaining space */
+}
+
+.page-footer {
+  flex: 0 0 auto;
+}
+
+/* Responsive Navigation */
+.responsive-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.responsive-nav-item {
+  flex: 1 1 200px; /* Responsive: min 200px, wraps when needed */
+}
+
+/* ============================================
+   5. REAL-WORLD EXAMPLES
+   ============================================ */
+
+/* Product Card */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.product-image {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.product-title {
+  flex: 0 0 auto;
+  margin-bottom: 10px;
+}
+
+.product-description {
+  flex: 1;
+  margin-bottom: 15px;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+/* Form Layout */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Button Group */
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.button-group .button {
+  flex: 1; /* Equal width buttons */
+}
+
+.button-group .button-primary {
+  flex: 2; /* Primary button takes twice the space */
+}
+
+/* Media Object (Image + Content) */
+.media-object {
+  display: flex;
+  gap: 15px;
+}
+
+.media-image {
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.media-content {
+  flex: 1;
+}
+
+/* Holy Grail Layout */
+.holy-grail {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.holy-grail-header,
+.holy-grail-footer {
+  flex: 0 0 auto;
+  padding: 20px;
+  background-color: #333;
+  color: white;
+}
+
+.holy-grail-body {
+  display: flex;
+  flex: 1;
+}
+
+.holy-grail-sidebar {
+  flex: 0 0 200px;
+  background-color: #f0f0f0;
+  padding: 20px;
+}
+
+.holy-grail-main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* ============================================
+   6. ADVANCED PATTERNS
+   ============================================ */
+
+/* Nested Flexbox */
+.nested-flex {
+  display: flex;
+  flex-direction: column;
+}
+
+.nested-flex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nested-flex-content {
+  display: flex;
+  flex: 1;
+}
+
+.nested-flex-sidebar {
+  flex: 0 0 250px;
+}
+
+.nested-flex-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Flexbox with Gap (Modern) */
+.flex-with-gap {
+  display: flex;
+  gap: 20px; /* Space between items */
+  /* No need for margins on children */
+}
+
+/* Responsive Flexbox */
+.responsive-flex {
+  display: flex;
+  flex-direction: row;
+}
+
+@media (max-width: 768px) {
+  .responsive-flex {
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Flexbox: One-dimensional layout system
+ * 2. Container Properties: flex-direction, flex-wrap, justify-content, align-items
+ * 3. Item Properties: flex-grow, flex-shrink, flex-basis, align-self, order
+ * 4. justify-content: Aligns along main axis
+ * 5. align-items: Aligns along cross axis
+ * 6. flex: 1 makes items grow equally
+ * 7. Common patterns: centering, spacing, equal widths
+ * 8. Use gap for spacing (modern approach)
+ * 
+ * BEST PRACTICES:
+ * - Use flexbox for one-dimensional layouts
+ * - Use justify-content for main axis alignment
+ * - Use align-items for cross axis alignment
+ * - Use flex: 1 for equal distribution
+ * - Use gap instead of margins for spacing
+ * - Combine with media queries for responsiveness
+ * 
+ * NEXT STEPS:
+ * - Learn CSS Grid for two-dimensional layouts
+ * - Understand when to use Flexbox vs Grid
+ * - Master responsive design with Flexbox
+ */

@@ -1,0 +1,21 @@
+{
+  "name": "ai-agent-tools",
+  "version": "1.0.0",
+  "description": "AI Agent with Function Calling - Complete project",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["ai", "agent", "function-calling", "openai", "tools"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "openai": "^4.20.0",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "axios": "^1.6.0"
+  }
+}

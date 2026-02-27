@@ -1,0 +1,535 @@
+/**
+ * ============================================
+ * CSS FUNDAMENTALS - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - What is CSS
+ * - CSS Syntax
+ * - How CSS Works
+ * - CSS Selectors (Basic)
+ * - CSS Properties & Values
+ * - CSS Comments
+ * - CSS Units
+ * - CSS Specificity
+ */
+
+/* ============================================
+   1. WHAT IS CSS
+   ============================================ */
+
+/**
+ * CSS (Cascading Style Sheets)
+ * 
+ * Purpose:
+ * - Describes how HTML elements should be displayed
+ * - Controls layout, colors, fonts, spacing
+ * - Separates content (HTML) from presentation (CSS)
+ * 
+ * Why CSS?
+ * - Reusability: Write once, apply to multiple elements
+ * - Maintainability: Easy to update styles
+ * - Consistency: Uniform look across pages
+ * - Performance: Cached by browsers
+ */
+
+/* ============================================
+   2. CSS SYNTAX
+   ============================================ */
+
+/**
+ * CSS Syntax:
+ * 
+ * selector {
+ *   property: value;
+ *   property: value;
+ * }
+ * 
+ * Example:
+ */
+
+/* Basic CSS Rule */
+h1 {
+  color: blue;
+  font-size: 24px;
+}
+
+/* Multiple Properties */
+p {
+  color: #333333;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+/* ============================================
+   3. HOW CSS WORKS
+   ============================================ */
+
+/**
+ * CSS Cascade:
+ * 
+ * 1. Browser Default Styles
+ * 2. User Stylesheet (if any)
+ * 3. Author Stylesheet (your CSS)
+ * 4. Inline Styles (highest priority)
+ * 
+ * Specificity Order (highest to lowest):
+ * - Inline styles
+ * - IDs
+ * - Classes, attributes, pseudo-classes
+ * - Elements, pseudo-elements
+ */
+
+/* ============================================
+   4. CSS SELECTORS (BASIC)
+   ============================================ */
+
+/* Element Selector */
+div {
+  background-color: lightblue;
+}
+
+/* Class Selector */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ID Selector */
+#header {
+  background-color: #333;
+  color: white;
+  padding: 20px;
+}
+
+/* Multiple Selectors (Grouping) */
+h1, h2, h3 {
+  font-family: Arial, sans-serif;
+  margin: 10px 0;
+}
+
+/* Descendant Selector */
+.container p {
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Child Selector (direct child) */
+.container > div {
+  padding: 10px;
+}
+
+/* Adjacent Sibling Selector */
+h1 + p {
+  margin-top: 0;
+}
+
+/* General Sibling Selector */
+h1 ~ p {
+  color: blue;
+}
+
+/* ============================================
+   5. CSS PROPERTIES & VALUES
+   ============================================ */
+
+/**
+ * Common Properties:
+ * 
+ * Layout:
+ * - width, height
+ * - margin, padding
+ * - display
+ * - position
+ * 
+ * Typography:
+ * - font-family
+ * - font-size
+ * - font-weight
+ * - line-height
+ * 
+ * Colors:
+ * - color (text color)
+ * - background-color
+ * 
+ * Borders:
+ * - border
+ * - border-radius
+ */
+
+/* Layout Properties */
+.box {
+  width: 300px;
+  height: 200px;
+  margin: 20px;
+  padding: 15px;
+  display: block;
+}
+
+/* Typography Properties */
+.text {
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Color Properties */
+.colored-box {
+  color: white;
+  background-color: #3498db;
+}
+
+/* Border Properties */
+.bordered-box {
+  border: 2px solid #333;
+  border-radius: 8px;
+}
+
+/* ============================================
+   6. CSS COMMENTS
+   ============================================ */
+
+/* This is a single-line comment */
+
+/*
+ * This is a
+ * multi-line comment
+ */
+
+/* ============================================
+   7. CSS UNITS
+   ============================================ */
+
+/**
+ * Absolute Units:
+ * - px (pixels) - Most common
+ * - pt (points) - Print media
+ * - in, cm, mm - Physical measurements
+ * 
+ * Relative Units:
+ * - em - Relative to parent font-size
+ * - rem - Relative to root font-size
+ * - % - Relative to parent
+ * - vw, vh - Viewport width/height
+ * - vmin, vmax - Viewport min/max
+ */
+
+/* Absolute Units */
+.pixel-unit {
+  width: 300px;
+  height: 200px;
+  font-size: 16px;
+}
+
+/* Relative Units */
+.em-unit {
+  font-size: 1.5em; /* 1.5 times parent font-size */
+}
+
+.rem-unit {
+  font-size: 1.5rem; /* 1.5 times root (16px) = 24px */
+  width: 50%; /* 50% of parent width */
+}
+
+/* Viewport Units */
+.viewport-unit {
+  width: 50vw; /* 50% of viewport width */
+  height: 100vh; /* 100% of viewport height */
+}
+
+/* ============================================
+   8. CSS SPECIFICITY
+   ============================================ */
+
+/**
+ * Specificity Calculation:
+ * 
+ * Inline style: 1000 points
+ * ID: 100 points
+ * Class, attribute, pseudo-class: 10 points
+ * Element, pseudo-element: 1 point
+ * 
+ * Higher specificity wins!
+ */
+
+/* Specificity: 1 point (element) */
+div {
+  color: black;
+}
+
+/* Specificity: 10 points (class) */
+.container {
+  color: blue;
+}
+
+/* Specificity: 100 points (ID) */
+#main {
+  color: red;
+}
+
+/* Specificity: 11 points (element + class) */
+div.container {
+  color: green;
+}
+
+/* Specificity: 110 points (ID + class) */
+#main.container {
+  color: purple;
+}
+
+/* Specificity: 111 points (ID + class + element) */
+#main.container div {
+  color: orange;
+}
+
+/* !important overrides everything (use sparingly!) */
+.override {
+  color: yellow !important;
+}
+
+/* ============================================
+   9. CSS INHERITANCE
+   ============================================ */
+
+/**
+ * Some properties are inherited:
+ * - color
+ * - font-family
+ * - font-size
+ * - line-height
+ * - text-align
+ * 
+ * Some are NOT inherited:
+ * - width, height
+ * - margin, padding
+ * - border
+ * - background-color
+ */
+
+/* Parent with inherited properties */
+.parent {
+  color: blue;
+  font-family: Arial;
+  font-size: 18px;
+}
+
+/* Child inherits color, font-family, font-size */
+.child {
+  /* Inherits from parent */
+}
+
+/* Explicit inheritance */
+.child-explicit {
+  color: inherit;
+  font-family: inherit;
+}
+
+/* Override inheritance */
+.child-override {
+  color: red; /* Overrides parent's blue */
+}
+
+/* ============================================
+   10. CSS DISPLAY PROPERTY
+   ============================================ */
+
+/**
+ * Display Values:
+ * 
+ * - block: Takes full width, new line
+ * - inline: Only takes needed width, no new line
+ * - inline-block: Mix of both
+ * - none: Hidden, no space taken
+ * - flex: Flexbox layout
+ * - grid: Grid layout
+ */
+
+/* Block Display */
+.block-element {
+  display: block;
+  width: 100%;
+  background-color: lightblue;
+  margin: 10px 0;
+}
+
+/* Inline Display */
+.inline-element {
+  display: inline;
+  background-color: lightgreen;
+  /* width and height don't work on inline */
+}
+
+/* Inline-Block Display */
+.inline-block-element {
+  display: inline-block;
+  width: 200px;
+  height: 100px;
+  background-color: lightcoral;
+}
+
+/* None Display (Hidden) */
+.hidden-element {
+  display: none; /* Completely removed from layout */
+}
+
+/* Visibility Hidden (takes space but invisible) */
+.invisible-element {
+  visibility: hidden; /* Space is preserved */
+}
+
+/* ============================================
+   11. CSS BOX MODEL (Introduction)
+   ============================================ */
+
+/**
+ * Box Model Components:
+ * 
+ * 1. Content: Actual content
+ * 2. Padding: Space inside border
+ * 3. Border: Border around padding
+ * 4. Margin: Space outside border
+ * 
+ * Total Width = width + padding + border + margin
+ */
+
+.box-model-example {
+  width: 200px; /* Content width */
+  padding: 20px; /* Space inside */
+  border: 5px solid black; /* Border */
+  margin: 10px; /* Space outside */
+  /* Total width = 200 + 40 + 10 + 20 = 270px */
+}
+
+/* Box-Sizing: Border-Box (includes padding and border in width) */
+.border-box {
+  box-sizing: border-box;
+  width: 200px; /* Includes padding and border */
+  padding: 20px;
+  border: 5px solid black;
+  /* Total width = 200px (not 270px) */
+}
+
+/* ============================================
+   12. CSS COLORS
+   ============================================ */
+
+/**
+ * Color Formats:
+ * 
+ * 1. Named Colors: red, blue, green
+ * 2. Hex: #FF0000, #00FF00
+ * 3. RGB: rgb(255, 0, 0)
+ * 4. RGBA: rgba(255, 0, 0, 0.5) - with opacity
+ * 5. HSL: hsl(0, 100%, 50%)
+ * 6. HSLA: hsla(0, 100%, 50%, 0.5)
+ */
+
+/* Named Colors */
+.named-color {
+  color: red;
+  background-color: blue;
+}
+
+/* Hex Colors */
+.hex-color {
+  color: #FF0000; /* Red */
+  background-color: #00FF00; /* Green */
+}
+
+/* RGB Colors */
+.rgb-color {
+  color: rgb(255, 0, 0); /* Red */
+  background-color: rgb(0, 255, 0); /* Green */
+}
+
+/* RGBA Colors (with opacity) */
+.rgba-color {
+  background-color: rgba(255, 0, 0, 0.5); /* Red with 50% opacity */
+}
+
+/* HSL Colors */
+.hsl-color {
+  color: hsl(0, 100%, 50%); /* Red */
+  background-color: hsl(120, 100%, 50%); /* Green */
+}
+
+/* HSLA Colors (with opacity) */
+.hsla-color {
+  background-color: hsla(0, 100%, 50%, 0.5); /* Red with 50% opacity */
+}
+
+/* ============================================
+   13. CSS COMMON PATTERNS
+   ============================================ */
+
+/* Reset/Margin Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Clearfix (for floats) */
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Centering Content */
+.center-content {
+  text-align: center;
+}
+
+.center-block {
+  display: block;
+  margin: 0 auto;
+  width: 50%;
+}
+
+/* Full Width */
+.full-width {
+  width: 100%;
+}
+
+/* Hidden but accessible (for screen readers) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. CSS controls presentation of HTML
+ * 2. Syntax: selector { property: value; }
+ * 3. Selectors: element, class, ID, descendant, etc.
+ * 4. Specificity determines which rule wins
+ * 5. Some properties inherit, others don't
+ * 6. Display property controls layout behavior
+ * 7. Box model: content, padding, border, margin
+ * 8. Multiple color formats available
+ * 9. Use relative units for responsive design
+ * 10. box-sizing: border-box is often preferred
+ * 
+ * NEXT STEPS:
+ * - Learn CSS Selectors in detail
+ * - Understand Box Model completely
+ * - Master Flexbox
+ * - Learn CSS Grid
+ */

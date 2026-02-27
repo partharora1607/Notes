@@ -1,0 +1,578 @@
+/**
+ * ============================================
+ * CSS GRID - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - Grid Basics
+ * - Grid Container Properties
+ * - Grid Item Properties
+ * - Grid Template Areas
+ * - Common Grid Patterns
+ * - Real-World Examples
+ */
+
+/* ============================================
+   1. GRID BASICS
+   ============================================ */
+
+/**
+ * CSS Grid:
+ * 
+ * Purpose:
+ * - Two-dimensional layout (rows and columns)
+ * - Create complex layouts easily
+ * - Precise control over placement
+ * - Responsive grid systems
+ * 
+ * Two Main Components:
+ * 1. Grid Container (parent)
+ * 2. Grid Items (children)
+ */
+
+/* Basic Grid Container */
+.grid-container {
+  display: grid;
+}
+
+/* ============================================
+   2. GRID CONTAINER PROPERTIES
+   ============================================ */
+
+/**
+ * GRID-TEMPLATE-COLUMNS
+ * Defines columns and their sizes
+ */
+
+.grid-3-columns {
+  display: grid;
+  grid-template-columns: 200px 200px 200px; /* Three fixed columns */
+}
+
+.grid-fraction {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr; /* 1:2:1 ratio */
+}
+
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Three equal columns */
+}
+
+.grid-mixed {
+  display: grid;
+  grid-template-columns: 200px 1fr 100px; /* Fixed, flexible, fixed */
+}
+
+.grid-minmax {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  /* Responsive: min 200px, max 1fr, auto-fit columns */
+}
+
+/**
+ * GRID-TEMPLATE-ROWS
+ * Defines rows and their sizes
+ */
+
+.grid-rows {
+  display: grid;
+  grid-template-rows: 100px 200px 100px; /* Three rows with specific heights */
+}
+
+.grid-rows-fraction {
+  display: grid;
+  grid-template-rows: 1fr 2fr 1fr; /* 1:2:1 ratio */
+}
+
+.grid-rows-auto {
+  display: grid;
+  grid-template-rows: repeat(3, auto); /* Three auto-sized rows */
+}
+
+/**
+ * GRID-TEMPLATE (Shorthand)
+ * Combines grid-template-rows, grid-template-columns, grid-template-areas
+ */
+
+.grid-template-shorthand {
+  display: grid;
+  grid-template: 
+    "header header header" 60px
+    "sidebar main aside" 1fr
+    "footer footer footer" 40px
+    / 200px 1fr 150px;
+  /* rows / columns */
+}
+
+/**
+ * GRID-GAP / GAP
+ * Space between grid items
+ */
+
+.grid-gap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px; /* Modern: gap for both row and column */
+}
+
+.grid-gap-separate {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 20px;    /* Space between rows */
+  column-gap: 30px; /* Space between columns */
+}
+
+/* Legacy (still works) */
+.grid-gap-legacy {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 20px; /* Old syntax */
+}
+
+/**
+ * JUSTIFY-ITEMS
+ * Aligns items horizontally within their grid area
+ */
+
+.justify-items-start {
+  display: grid;
+  justify-items: start; /* Items align to start */
+}
+
+.justify-items-end {
+  display: grid;
+  justify-items: end; /* Items align to end */
+}
+
+.justify-items-center {
+  display: grid;
+  justify-items: center; /* Items centered */
+}
+
+.justify-items-stretch {
+  display: grid;
+  justify-items: stretch; /* Default: stretch to fill */
+}
+
+/**
+ * ALIGN-ITEMS
+ * Aligns items vertically within their grid area
+ */
+
+.align-items-start {
+  display: grid;
+  align-items: start; /* Items align to top */
+}
+
+.align-items-end {
+  display: grid;
+  align-items: end; /* Items align to bottom */
+}
+
+.align-items-center {
+  display: grid;
+  align-items: center; /* Items centered vertically */
+}
+
+.align-items-stretch {
+  display: grid;
+  align-items: stretch; /* Default: stretch to fill */
+}
+
+/**
+ * JUSTIFY-CONTENT
+ * Aligns grid tracks (columns) horizontally
+ */
+
+.justify-content-start {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  justify-content: start; /* Tracks at start */
+}
+
+.justify-content-end {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  justify-content: end; /* Tracks at end */
+}
+
+.justify-content-center {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  justify-content: center; /* Tracks centered */
+}
+
+.justify-content-space-between {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  justify-content: space-between; /* Space between tracks */
+}
+
+.justify-content-space-around {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  justify-content: space-around; /* Space around tracks */
+}
+
+/**
+ * ALIGN-CONTENT
+ * Aligns grid tracks (rows) vertically
+ */
+
+.align-content-start {
+  display: grid;
+  grid-template-rows: repeat(3, 100px);
+  align-content: start; /* Tracks at top */
+}
+
+.align-content-end {
+  display: grid;
+  grid-template-rows: repeat(3, 100px);
+  align-content: end; /* Tracks at bottom */
+}
+
+.align-content-center {
+  display: grid;
+  grid-template-rows: repeat(3, 100px);
+  align-content: center; /* Tracks centered */
+}
+
+/**
+ * AUTO-FLOW
+ * Controls how auto-placed items flow
+ */
+
+.grid-auto-flow-row {
+  display: grid;
+  grid-auto-flow: row; /* Default: fill rows first */
+}
+
+.grid-auto-flow-column {
+  display: grid;
+  grid-auto-flow: column; /* Fill columns first */
+}
+
+.grid-auto-flow-dense {
+  display: grid;
+  grid-auto-flow: dense; /* Fill gaps automatically */
+}
+
+/* ============================================
+   3. GRID ITEM PROPERTIES
+   ============================================ */
+
+/**
+ * GRID-COLUMN
+ * Places item in specific columns
+ */
+
+.grid-item-span-2 {
+  grid-column: span 2; /* Spans 2 columns */
+}
+
+.grid-item-start-end {
+  grid-column: 1 / 3; /* From column 1 to 3 (exclusive) */
+}
+
+.grid-item-start-span {
+  grid-column: 1 / span 2; /* From column 1, span 2 */
+}
+
+/**
+ * GRID-ROW
+ * Places item in specific rows
+ */
+
+.grid-item-row-span {
+  grid-row: span 2; /* Spans 2 rows */
+}
+
+.grid-item-row-start-end {
+  grid-row: 1 / 3; /* From row 1 to 3 (exclusive) */
+}
+
+/**
+ * GRID-AREA
+ * Places item in named grid area
+ */
+
+.grid-item-area {
+  grid-area: header; /* Uses named area */
+}
+
+.grid-item-area-shorthand {
+  grid-area: 1 / 1 / 3 / 3; /* row-start / col-start / row-end / col-end */
+}
+
+/**
+ * JUSTIFY-SELF
+ * Overrides justify-items for individual item
+ */
+
+.justify-self-start {
+  justify-self: start;
+}
+
+.justify-self-end {
+  justify-self: end;
+}
+
+.justify-self-center {
+  justify-self: center;
+}
+
+.justify-self-stretch {
+  justify-self: stretch; /* Default */
+}
+
+/**
+ * ALIGN-SELF
+ * Overrides align-items for individual item
+ */
+
+.align-self-start {
+  align-self: start;
+}
+
+.align-self-end {
+  align-self: end;
+}
+
+.align-self-center {
+  align-self: center;
+}
+
+.align-self-stretch {
+  align-self: stretch; /* Default */
+}
+
+/* ============================================
+   4. GRID TEMPLATE AREAS
+   ============================================ */
+
+/**
+ * Named Grid Areas
+ * Visual way to define layout
+ */
+
+.grid-areas {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main aside"
+    "footer footer footer";
+  grid-template-columns: 200px 1fr 150px;
+  grid-template-rows: 60px 1fr 40px;
+}
+
+.grid-area-header {
+  grid-area: header;
+}
+
+.grid-area-sidebar {
+  grid-area: sidebar;
+}
+
+.grid-area-main {
+  grid-area: main;
+}
+
+.grid-area-aside {
+  grid-area: aside;
+}
+
+.grid-area-footer {
+  grid-area: footer;
+}
+
+/* Responsive Grid Areas */
+.responsive-grid-areas {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main"
+    "sidebar"
+    "footer";
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .responsive-grid-areas {
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "footer footer";
+    grid-template-columns: 200px 1fr;
+  }
+}
+
+/* ============================================
+   5. COMMON GRID PATTERNS
+   ============================================ */
+
+/* Card Grid (Responsive) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Photo Gallery */
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.photo-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Holy Grail Layout */
+.holy-grail-grid {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "nav main aside"
+    "footer footer footer";
+  grid-template-columns: 200px 1fr 150px;
+  grid-template-rows: 60px 1fr 40px;
+  min-height: 100vh;
+}
+
+/* Dashboard Layout */
+.dashboard {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 60px 1fr;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main";
+  min-height: 100vh;
+}
+
+/* Masonry-like Layout */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-rows: 10px;
+  gap: 10px;
+}
+
+.masonry-item {
+  grid-row-end: span var(--row-span, 20);
+}
+
+/* ============================================
+   6. REAL-WORLD EXAMPLES
+   ============================================ */
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 20px;
+}
+
+/* Form Layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 15px;
+  align-items: center;
+}
+
+.form-grid label {
+  justify-self: end;
+}
+
+/* Blog Layout */
+.blog-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "content sidebar"
+    "footer footer";
+  min-height: 100vh;
+  gap: 20px;
+}
+
+/* ============================================
+   7. ADVANCED PATTERNS
+   ============================================ */
+
+/* Subgrid (Modern browsers) */
+.grid-with-subgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.subgrid-item {
+  display: grid;
+  grid-template-columns: subgrid; /* Inherits parent grid */
+  grid-column: span 2;
+}
+
+/* Grid with Auto-Placement */
+.auto-placement-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 100px;
+  gap: 10px;
+}
+
+/* Overlapping Items */
+.overlapping-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 100px);
+}
+
+.overlapping-item-1 {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  z-index: 1;
+}
+
+.overlapping-item-2 {
+  grid-column: 2 / 4;
+  grid-row: 2 / 4;
+  z-index: 2;
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Grid: Two-dimensional layout system
+ * 2. Container: grid-template-columns, grid-template-rows, gap
+ * 3. Items: grid-column, grid-row, grid-area
+ * 4. Template Areas: Visual layout definition
+ * 5. Auto-fit/auto-fill: Responsive grids
+ * 6. minmax(): Flexible sizing
+ * 7. fr unit: Fraction of available space
+ * 8. Gap: Modern spacing (replaces grid-gap)
+ * 
+ * BEST PRACTICES:
+ * - Use Grid for two-dimensional layouts
+ * - Use Flexbox for one-dimensional layouts
+ * - Use template areas for complex layouts
+ * - Use auto-fit/auto-fill for responsive grids
+ * - Use minmax() for flexible sizing
+ * - Use gap for spacing
+ * 
+ * NEXT STEPS:
+ * - Learn Positioning
+ * - Understand Typography
+ * - Master Responsive Design
+ */

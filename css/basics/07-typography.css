@@ -1,0 +1,483 @@
+/**
+ * ============================================
+ * CSS TYPOGRAPHY - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - Font Properties
+ * - Text Properties
+ * - Line Height & Spacing
+ * - Text Alignment
+ * - Text Decoration
+ * - Text Transform
+ * - Font Families
+ */
+
+/* ============================================
+   1. FONT PROPERTIES
+   ============================================ */
+
+/* Font Family */
+.font-serif {
+  font-family: serif; /* Default serif */
+}
+
+.font-sans-serif {
+  font-family: sans-serif; /* Default sans-serif */
+}
+
+.font-monospace {
+  font-family: monospace; /* Monospace */
+}
+
+.font-custom {
+  font-family: 'Arial', 'Helvetica', sans-serif; /* Fallback fonts */
+}
+
+.font-google {
+  font-family: 'Roboto', 'Open Sans', sans-serif; /* Google Fonts */
+}
+
+/* Font Size */
+.font-xs {
+  font-size: 12px;
+}
+
+.font-sm {
+  font-size: 14px;
+}
+
+.font-base {
+  font-size: 16px; /* Default */
+}
+
+.font-lg {
+  font-size: 18px;
+}
+
+.font-xl {
+  font-size: 20px;
+}
+
+.font-2xl {
+  font-size: 24px;
+}
+
+.font-3xl {
+  font-size: 30px;
+}
+
+.font-4xl {
+  font-size: 36px;
+}
+
+/* Relative Font Sizes */
+.font-em {
+  font-size: 1.5em; /* 1.5 times parent */
+}
+
+.font-rem {
+  font-size: 1.5rem; /* 1.5 times root (16px) = 24px */
+}
+
+.font-percentage {
+  font-size: 150%; /* 150% of parent */
+}
+
+/* Font Weight */
+.font-thin {
+  font-weight: 100;
+}
+
+.font-light {
+  font-weight: 300;
+}
+
+.font-normal {
+  font-weight: 400; /* Default */
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-extrabold {
+  font-weight: 800;
+}
+
+.font-black {
+  font-weight: 900;
+}
+
+/* Font Style */
+.font-normal-style {
+  font-style: normal; /* Default */
+}
+
+.font-italic {
+  font-style: italic;
+}
+
+.font-oblique {
+  font-style: oblique;
+}
+
+/* Font Variant */
+.font-variant-normal {
+  font-variant: normal;
+}
+
+.font-variant-small-caps {
+  font-variant: small-caps; /* Small capitals */
+}
+
+/* Font Shorthand */
+.font-shorthand {
+  font: italic bold 16px/1.5 'Arial', sans-serif;
+  /* style weight size/line-height family */
+}
+
+/* ============================================
+   2. TEXT PROPERTIES
+   ============================================ */
+
+/* Text Color */
+.text-black {
+  color: #000000;
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+.text-gray {
+  color: #808080;
+}
+
+.text-red {
+  color: #ff0000;
+}
+
+.text-blue {
+  color: #0000ff;
+}
+
+/* Text Alignment */
+.text-left {
+  text-align: left; /* Default */
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-justify {
+  text-align: justify; /* Stretches lines */
+}
+
+/* Text Decoration */
+.text-underline {
+  text-decoration: underline;
+}
+
+.text-overline {
+  text-decoration: overline;
+}
+
+.text-line-through {
+  text-decoration: line-through;
+}
+
+.text-no-decoration {
+  text-decoration: none;
+}
+
+.text-decoration-color {
+  text-decoration: underline;
+  text-decoration-color: red;
+}
+
+.text-decoration-style {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+}
+
+/* Text Transform */
+.text-uppercase {
+  text-transform: uppercase;
+}
+
+.text-lowercase {
+  text-transform: lowercase;
+}
+
+.text-capitalize {
+  text-transform: capitalize; /* First letter of each word */
+}
+
+.text-none {
+  text-transform: none;
+}
+
+/* Text Shadow */
+.text-shadow {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  /* x-offset y-offset blur color */
+}
+
+.text-shadow-multiple {
+  text-shadow: 
+    1px 1px 2px rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+/* ============================================
+   3. LINE HEIGHT & SPACING
+   ============================================ */
+
+/* Line Height */
+.line-height-normal {
+  line-height: normal; /* Default, ~1.2 */
+}
+
+.line-height-1 {
+  line-height: 1; /* Tight */
+}
+
+.line-height-1-5 {
+  line-height: 1.5; /* Comfortable */
+}
+
+.line-height-2 {
+  line-height: 2; /* Loose */
+}
+
+.line-height-px {
+  line-height: 24px; /* Fixed */
+}
+
+/* Letter Spacing */
+.letter-spacing-normal {
+  letter-spacing: normal;
+}
+
+.letter-spacing-tight {
+  letter-spacing: -0.5px;
+}
+
+.letter-spacing-wide {
+  letter-spacing: 2px;
+}
+
+/* Word Spacing */
+.word-spacing-normal {
+  word-spacing: normal;
+}
+
+.word-spacing-wide {
+  word-spacing: 5px;
+}
+
+/* ============================================
+   4. TEXT OVERFLOW
+   ============================================ */
+
+/* Text Overflow */
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Shows ... */
+}
+
+.text-clip {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip; /* Clips text */
+}
+
+/* Multi-line Ellipsis */
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.text-ellipsis-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================
+   5. WHITE SPACE
+   ============================================ */
+
+/* White Space */
+.white-space-normal {
+  white-space: normal; /* Default */
+}
+
+.white-space-nowrap {
+  white-space: nowrap; /* No wrapping */
+}
+
+.white-space-pre {
+  white-space: pre; /* Preserves spaces and line breaks */
+}
+
+.white-space-pre-wrap {
+  white-space: pre-wrap; /* Preserves but wraps */
+}
+
+.white-space-pre-line {
+  white-space: pre-line; /* Preserves line breaks only */
+}
+
+/* ============================================
+   6. WORD BREAK & WRAP
+   ============================================ */
+
+/* Word Break */
+.word-break-normal {
+  word-break: normal;
+}
+
+.word-break-break-all {
+  word-break: break-all; /* Break anywhere */
+}
+
+.word-break-keep-all {
+  word-break: keep-all; /* Don't break */
+}
+
+.word-break-break-word {
+  word-break: break-word; /* Break long words */
+}
+
+/* Word Wrap */
+.word-wrap-normal {
+  word-wrap: normal;
+}
+
+.word-wrap-break-word {
+  word-wrap: break-word; /* Break long words */
+}
+
+/* ============================================
+   7. TEXT INDENT
+   ============================================ */
+
+/* Text Indent */
+.text-indent {
+  text-indent: 20px; /* First line indent */
+}
+
+.text-indent-negative {
+  text-indent: -20px; /* Hanging indent */
+}
+
+/* ============================================
+   8. PRACTICAL EXAMPLES
+   ============================================ */
+
+/* Heading Styles */
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.6rem;
+}
+
+/* Paragraph Styles */
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+/* Link Styles */
+a {
+  color: #3498db;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Code Styles */
+code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  background-color: #f4f4f4;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* Blockquote */
+blockquote {
+  font-style: italic;
+  border-left: 4px solid #3498db;
+  padding-left: 20px;
+  margin: 20px 0;
+  color: #666;
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Font-family: Choose font stack
+ * 2. Font-size: Control text size (px, em, rem, %)
+ * 3. Font-weight: Control thickness (100-900)
+ * 4. Line-height: Control line spacing
+ * 5. Text-align: Align text (left, center, right, justify)
+ * 6. Text-decoration: Underline, overline, line-through
+ * 7. Text-transform: Uppercase, lowercase, capitalize
+ * 8. Text-shadow: Add shadow effects
+ * 9. Letter-spacing: Control character spacing
+ * 10. Text-overflow: Handle overflow (ellipsis)
+ * 
+ * BEST PRACTICES:
+ * - Use rem for font-size (scalable)
+ * - Line-height: 1.5-1.6 for readability
+ * - Use font stacks with fallbacks
+ * - Use text-ellipsis for truncation
+ * - Maintain consistent typography scale
+ * 
+ * NEXT STEPS:
+ * - Learn Colors & Backgrounds
+ * - Understand Responsive Design
+ */

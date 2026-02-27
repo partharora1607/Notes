@@ -1,0 +1,238 @@
+/**
+ * ============================================
+ * CSS VARIABLES (CUSTOM PROPERTIES) - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - CSS Variables Basics
+ * - Variable Scope
+ * - Fallback Values
+ * - Dynamic Variables
+ * - Theming
+ * - Common Patterns
+ */
+
+/* ============================================
+   1. CSS VARIABLES BASICS
+   ============================================ */
+
+/**
+ * CSS Variables (Custom Properties):
+ * - Defined with -- prefix
+ * - Accessed with var()
+ * - Scoped to selector
+ * - Can be changed dynamically
+ */
+
+/* Define Variables */
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2ecc71;
+  --font-size-base: 16px;
+  --spacing-unit: 8px;
+}
+
+/* Use Variables */
+.use-variable {
+  color: var(--primary-color);
+  font-size: var(--font-size-base);
+  margin: var(--spacing-unit);
+}
+
+/* ============================================
+   2. VARIABLE SCOPE
+   ============================================ */
+
+/* Global Scope (Root) */
+:root {
+  --global-color: blue;
+}
+
+/* Element Scope */
+.container {
+  --container-color: red;
+  color: var(--container-color);
+}
+
+/* Child inherits from parent */
+.container .child {
+  color: var(--container-color); /* Uses parent's variable */
+}
+
+/* Local Override */
+.local-override {
+  --container-color: green; /* Overrides parent */
+  color: var(--container-color);
+}
+
+/* ============================================
+   3. FALLBACK VALUES
+   ============================================ */
+
+/* Fallback if variable doesn't exist */
+.fallback {
+  color: var(--primary-color, blue); /* Falls back to blue */
+}
+
+.multiple-fallback {
+  color: var(--primary-color, var(--secondary-color, black));
+}
+
+/* ============================================
+   4. DYNAMIC VARIABLES
+   ============================================ */
+
+/* Change with Media Queries */
+:root {
+  --font-size: 16px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --font-size: 18px;
+  }
+}
+
+/* Change with Classes */
+.theme-light {
+  --bg-color: white;
+  --text-color: black;
+}
+
+.theme-dark {
+  --bg-color: #1a1a1a;
+  --text-color: white;
+}
+
+/* Use in JavaScript */
+.dynamic-variable {
+  background-color: var(--dynamic-bg);
+  /* Can be changed with: element.style.setProperty('--dynamic-bg', 'red') */
+}
+
+/* ============================================
+   5. THEMING
+   ============================================ */
+
+/* Light Theme */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --accent-color: #3498db;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --accent-color: #5dade2;
+}
+
+/* Use Theme Variables */
+.themed-component {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--accent-color);
+}
+
+/* ============================================
+   6. COMMON PATTERNS
+   ============================================ */
+
+/* Design System Variables */
+:root {
+  /* Colors */
+  --color-primary: #3498db;
+  --color-secondary: #2ecc71;
+  --color-danger: #e74c3c;
+  --color-warning: #f39c12;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Typography */
+  --font-family-base: 'Arial', sans-serif;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  
+  /* Borders */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Use in Components */
+.button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  background-color: var(--bg-primary);
+}
+
+/* ============================================
+   7. CALC WITH VARIABLES
+   ============================================ */
+
+/* Calculations */
+:root {
+  --base-size: 16px;
+  --spacing: 8px;
+}
+
+.calculated {
+  font-size: calc(var(--base-size) * 1.5);
+  margin: calc(var(--spacing) * 2);
+  width: calc(100% - var(--spacing) * 2);
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Variables: --variable-name: value;
+ * 2. Usage: var(--variable-name, fallback)
+ * 3. Scope: Inherited from parent
+ * 4. Root: Global scope
+ * 5. Theming: Change variables for themes
+ * 6. Dynamic: Can be changed with JS
+ * 7. Calc: Use in calculations
+ * 8. Fallback: Provide default values
+ * 
+ * BEST PRACTICES:
+ * - Use :root for global variables
+ * - Use descriptive names
+ * - Group related variables
+ * - Use fallbacks
+ * - Use for theming
+ * - Keep consistent naming
+ * 
+ * NEXT STEPS:
+ * - Learn Advanced Layouts
+ * - Master CSS Best Practices
+ */

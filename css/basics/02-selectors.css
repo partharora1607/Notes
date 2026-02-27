@@ -1,0 +1,514 @@
+/**
+ * ============================================
+ * CSS SELECTORS - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - Basic Selectors
+ * - Combinator Selectors
+ * - Attribute Selectors
+ * - Pseudo-classes
+ * - Pseudo-elements
+ * - Advanced Selectors
+ */
+
+/* ============================================
+   1. BASIC SELECTORS
+   ============================================ */
+
+/* Element Selector */
+p {
+  color: blue;
+}
+
+/* Class Selector */
+.button {
+  background-color: #3498db;
+  color: white;
+}
+
+/* ID Selector */
+#header {
+  background-color: #333;
+}
+
+/* Universal Selector (*) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   2. COMBINATOR SELECTORS
+   ============================================ */
+
+/**
+ * Descendant Selector (space)
+ * Selects all descendants
+ */
+.container p {
+  color: red;
+}
+
+/**
+ * Child Selector (>)
+ * Selects direct children only
+ */
+.container > div {
+  padding: 10px;
+}
+
+/**
+ * Adjacent Sibling Selector (+)
+ * Selects immediately following sibling
+ */
+h1 + p {
+  margin-top: 0;
+  font-weight: bold;
+}
+
+/**
+ * General Sibling Selector (~)
+ * Selects all following siblings
+ */
+h1 ~ p {
+  color: blue;
+}
+
+/* ============================================
+   3. ATTRIBUTE SELECTORS
+   ============================================ */
+
+/* Has Attribute */
+[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Exact Attribute Value */
+[type="text"] {
+  border: 1px solid #ccc;
+}
+
+/* Attribute Contains Value (space-separated) */
+[class~="button"] {
+  padding: 10px;
+}
+
+/* Attribute Starts With */
+[href^="https"] {
+  color: green;
+}
+
+/* Attribute Ends With */
+[href$=".pdf"] {
+  color: red;
+}
+
+/* Attribute Contains Substring */
+[href*="example"] {
+  font-weight: bold;
+}
+
+/* Attribute Starts With (case-insensitive) */
+[class^="btn" i] {
+  background-color: blue;
+}
+
+/* ============================================
+   4. PSEUDO-CLASSES
+   ============================================ */
+
+/* Link States */
+a:link {
+  color: blue;
+}
+
+a:visited {
+  color: purple;
+}
+
+a:hover {
+  color: red;
+  text-decoration: underline;
+}
+
+a:active {
+  color: green;
+}
+
+/* Focus State */
+input:focus {
+  outline: 2px solid blue;
+  border-color: blue;
+}
+
+/* First Child */
+li:first-child {
+  font-weight: bold;
+}
+
+/* Last Child */
+li:last-child {
+  border-bottom: none;
+}
+
+/* Nth Child */
+li:nth-child(2) {
+  color: red;
+}
+
+li:nth-child(even) {
+  background-color: #f0f0f0;
+}
+
+li:nth-child(odd) {
+  background-color: white;
+}
+
+li:nth-child(3n) {
+  color: blue;
+}
+
+/* First of Type */
+p:first-of-type {
+  font-size: 1.2em;
+}
+
+/* Last of Type */
+p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Only Child */
+.only-child:only-child {
+  text-align: center;
+}
+
+/* Empty */
+.empty:empty {
+  display: none;
+}
+
+/* Not Selector */
+.button:not(.disabled) {
+  cursor: pointer;
+}
+
+/* Enabled/Disabled */
+input:enabled {
+  border: 1px solid green;
+}
+
+input:disabled {
+  background-color: #f0f0f0;
+  cursor: not-allowed;
+}
+
+/* Checked (for checkboxes/radio) */
+input[type="checkbox"]:checked {
+  background-color: blue;
+}
+
+/* Required/Optional */
+input:required {
+  border-left: 3px solid red;
+}
+
+input:optional {
+  border-left: 3px solid green;
+}
+
+/* Valid/Invalid */
+input:valid {
+  border-color: green;
+}
+
+input:invalid {
+  border-color: red;
+}
+
+/* ============================================
+   5. PSEUDO-ELEMENTS
+   ============================================ */
+
+/* Before (adds content before element) */
+.quote::before {
+  content: '"';
+  font-size: 2em;
+  color: #999;
+}
+
+/* After (adds content after element) */
+.quote::after {
+  content: '"';
+  font-size: 2em;
+  color: #999;
+}
+
+/* First Letter */
+p::first-letter {
+  font-size: 2em;
+  font-weight: bold;
+  color: red;
+}
+
+/* First Line */
+p::first-line {
+  font-weight: bold;
+  color: blue;
+}
+
+/* Selection (when text is selected) */
+::selection {
+  background-color: yellow;
+  color: black;
+}
+
+/* Placeholder (for input placeholder text) */
+input::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+/* ============================================
+   6. STRUCTURAL PSEUDO-CLASSES
+   ============================================ */
+
+/* Root Element */
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2ecc71;
+}
+
+/* Target (for anchor links) */
+:target {
+  background-color: yellow;
+}
+
+/* Lang */
+:lang(en) {
+  quotes: '"' '"';
+}
+
+:lang(fr) {
+  quotes: '«' '»';
+}
+
+/* ============================================
+   7. COMBINING SELECTORS
+   ============================================ */
+
+/* Multiple Classes */
+.button.primary {
+  background-color: blue;
+}
+
+.button.secondary {
+  background-color: gray;
+}
+
+/* Class and Pseudo-class */
+.button:hover {
+  background-color: darkblue;
+}
+
+/* Descendant with Pseudo-class */
+.nav li:first-child {
+  margin-left: 0;
+}
+
+/* Child with Attribute */
+.container > [data-active] {
+  display: block;
+}
+
+/* ============================================
+   8. ADVANCED SELECTORS
+   ============================================ */
+
+/* Any Element with Class */
+*.highlight {
+  background-color: yellow;
+}
+
+/* Element with Multiple Classes */
+.button.primary.large {
+  font-size: 1.2em;
+  padding: 15px;
+}
+
+/* Descendant with Multiple Conditions */
+.container .button.primary:hover {
+  background-color: darkblue;
+}
+
+/* Negation with Multiple Selectors */
+:not(.disabled, .hidden) {
+  display: block;
+}
+
+/* ============================================
+   9. SELECTOR SPECIFICITY EXAMPLES
+   ============================================ */
+
+/* Specificity: 1 (element) */
+div {
+  color: black;
+}
+
+/* Specificity: 10 (class) */
+.container {
+  color: blue;
+}
+
+/* Specificity: 100 (ID) */
+#main {
+  color: red;
+}
+
+/* Specificity: 11 (element + class) */
+div.container {
+  color: green;
+}
+
+/* Specificity: 110 (ID + class) */
+#main.container {
+  color: purple;
+}
+
+/* Specificity: 111 (ID + class + element) */
+#main.container div {
+  color: orange;
+}
+
+/* Specificity: 21 (element + 2 classes) */
+.button.primary {
+  color: yellow;
+}
+
+/* ============================================
+   10. PRACTICAL EXAMPLES
+   ============================================ */
+
+/* Navigation Menu */
+.nav li {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+.nav li:first-child {
+  margin-left: 0;
+}
+
+.nav li:last-child {
+  margin-right: 0;
+}
+
+.nav a:hover {
+  color: #3498db;
+}
+
+/* Form Styling */
+form input[type="text"]:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+form input:required::after {
+  content: " *";
+  color: red;
+}
+
+form input:invalid {
+  border-color: red;
+}
+
+form input:valid {
+  border-color: green;
+}
+
+/* Table Styling */
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+table tr:hover {
+  background-color: #f0f0f0;
+}
+
+table td:first-child {
+  font-weight: bold;
+}
+
+/* Card Component */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.card::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(to right, #3498db, #2ecc71);
+  margin: -20px -20px 20px -20px;
+  border-radius: 8px 8px 0 0;
+}
+
+.card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Button States */
+.button {
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Basic: element, class, ID, universal
+ * 2. Combinators: descendant, child, adjacent, general sibling
+ * 3. Attributes: [attr], [attr="value"], [attr^=""], [attr$=""], [attr*=""]
+ * 4. Pseudo-classes: :hover, :focus, :nth-child(), :not()
+ * 5. Pseudo-elements: ::before, ::after, ::first-letter, ::selection
+ * 6. Combine selectors for specificity
+ * 7. Use :not() for exclusions
+ * 8. Structural selectors for dynamic styling
+ * 
+ * BEST PRACTICES:
+ * - Prefer classes over IDs
+ * - Use semantic selectors
+ * - Keep specificity low
+ * - Use pseudo-classes for interactivity
+ * - Use pseudo-elements sparingly
+ * 
+ * NEXT STEPS:
+ * - Learn Box Model
+ * - Master Flexbox
+ * - Understand CSS Grid
+ */

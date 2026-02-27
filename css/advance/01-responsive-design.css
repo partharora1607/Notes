@@ -1,0 +1,450 @@
+/**
+ * ============================================
+ * RESPONSIVE DESIGN - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - Media Queries
+ * - Viewport Meta Tag
+ * - Responsive Units
+ * - Mobile-First Approach
+ * - Breakpoints
+ * - Responsive Images
+ * - Responsive Typography
+ */
+
+/* ============================================
+   1. MEDIA QUERIES
+   ============================================ */
+
+/**
+ * Media Query Syntax:
+ * @media (condition) { styles }
+ */
+
+/* Basic Media Query */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+}
+
+/* Min Width */
+@media (min-width: 768px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* Range */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .container {
+    max-width: 900px;
+  }
+}
+
+/* ============================================
+   2. COMMON BREAKPOINTS
+   ============================================ */
+
+/* Mobile First Approach */
+/* Base styles for mobile */
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  .container {
+    max-width: 540px;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
+}
+
+/* ============================================
+   3. MEDIA TYPES
+   ============================================ */
+
+/* Screen */
+@media screen {
+  body {
+    background-color: white;
+  }
+}
+
+/* Print */
+@media print {
+  .no-print {
+    display: none;
+  }
+}
+
+/* All */
+@media all {
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* ============================================
+   4. MEDIA FEATURES
+   ============================================ */
+
+/* Width */
+@media (width: 768px) {
+  /* Exact width */
+}
+
+@media (min-width: 768px) {
+  /* Minimum width */
+}
+
+@media (max-width: 768px) {
+  /* Maximum width */
+}
+
+/* Height */
+@media (min-height: 600px) {
+  .full-height {
+    height: 100vh;
+  }
+}
+
+/* Orientation */
+@media (orientation: portrait) {
+  .portrait-layout {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (orientation: landscape) {
+  .landscape-layout {
+    display: flex;
+    flex-direction: row;
+  }
+}
+
+/* Aspect Ratio */
+@media (aspect-ratio: 16/9) {
+  .video-container {
+    padding-bottom: 56.25%; /* 16:9 */
+  }
+}
+
+/* Resolution */
+@media (min-resolution: 192dpi) {
+  .high-res-image {
+    background-image: url('image@2x.jpg');
+  }
+}
+
+/* Prefers Color Scheme */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1a1a1a;
+    color: white;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  body {
+    background-color: white;
+    color: black;
+  }
+}
+
+/* Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Hover Capability */
+@media (hover: hover) {
+  .hover-effect:hover {
+    transform: scale(1.1);
+  }
+}
+
+@media (hover: none) {
+  .hover-effect {
+    /* Touch device styles */
+  }
+}
+
+/* ============================================
+   5. RESPONSIVE UNITS
+   ============================================ */
+
+/* Viewport Units */
+.vw-unit {
+  width: 50vw; /* 50% of viewport width */
+}
+
+.vh-unit {
+  height: 100vh; /* 100% of viewport height */
+}
+
+.vmin-unit {
+  font-size: 5vmin; /* Smaller of vw or vh */
+}
+
+.vmax-unit {
+  font-size: 5vmax; /* Larger of vw or vh */
+}
+
+/* Relative Units */
+.rem-unit {
+  font-size: 1.5rem; /* Relative to root */
+}
+
+.em-unit {
+  font-size: 1.5em; /* Relative to parent */
+}
+
+.percentage-unit {
+  width: 50%; /* Relative to parent */
+}
+
+/* ============================================
+   6. RESPONSIVE LAYOUTS
+   ============================================ */
+
+/* Responsive Grid */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Responsive Flexbox */
+.responsive-flex {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .responsive-flex {
+    flex-direction: row;
+  }
+}
+
+/* Responsive Navigation */
+.nav-mobile {
+  display: block;
+}
+
+.nav-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav-mobile {
+    display: none;
+  }
+  
+  .nav-desktop {
+    display: flex;
+  }
+}
+
+/* ============================================
+   7. RESPONSIVE TYPOGRAPHY
+   ============================================ */
+
+/* Fluid Typography */
+.fluid-text {
+  font-size: clamp(1rem, 2.5vw, 2rem);
+  /* min, preferred, max */
+}
+
+/* Responsive Font Sizes */
+.responsive-h1 {
+  font-size: 2rem;
+}
+
+@media (min-width: 768px) {
+  .responsive-h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-h1 {
+    font-size: 4rem;
+  }
+}
+
+/* ============================================
+   8. RESPONSIVE IMAGES
+   ============================================ */
+
+/* Responsive Image */
+.responsive-img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Background Image */
+.responsive-bg {
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 768px) {
+  .responsive-bg {
+    background-size: contain;
+  }
+}
+
+/* ============================================
+   9. MOBILE-FIRST PATTERNS
+   ============================================ */
+
+/* Mobile First Container */
+.container {
+  width: 100%;
+  padding: 15px;
+  margin: 0 auto;
+}
+
+@media (min-width: 576px) {
+  .container {
+    max-width: 540px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+    padding: 20px;
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+/* Mobile First Grid */
+.mobile-first-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+@media (min-width: 640px) {
+  .mobile-first-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-first-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+}
+
+/* ============================================
+   10. COMMON PATTERNS
+   ============================================ */
+
+/* Hide on Mobile */
+.hide-mobile {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hide-mobile {
+    display: block;
+  }
+}
+
+/* Show on Mobile Only */
+.show-mobile {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .show-mobile {
+    display: none;
+  }
+}
+
+/* Responsive Sidebar */
+.sidebar {
+  position: fixed;
+  left: -250px;
+  width: 250px;
+  transition: left 0.3s;
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    position: relative;
+    left: 0;
+  }
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Media Queries: @media (condition) { styles }
+ * 2. Breakpoints: 576px, 768px, 992px, 1200px
+ * 3. Mobile-First: Start with mobile, add larger screens
+ * 4. Viewport Units: vw, vh, vmin, vmax
+ * 5. Responsive Units: rem, em, %
+ * 6. Fluid Typography: clamp()
+ * 7. Responsive Images: max-width: 100%
+ * 8. Media Features: width, height, orientation, etc.
+ * 
+ * BEST PRACTICES:
+ * - Use mobile-first approach
+ * - Use relative units (rem, %, vw)
+ * - Test on real devices
+ * - Use fluid layouts
+ * - Optimize images for different sizes
+ * 
+ * NEXT STEPS:
+ * - Learn Animations & Transitions
+ * - Understand CSS Variables
+ */

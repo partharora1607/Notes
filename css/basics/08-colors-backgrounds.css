@@ -1,0 +1,353 @@
+/**
+ * ============================================
+ * CSS COLORS & BACKGROUNDS - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - Color Formats
+ * - Background Properties
+ * - Background Images
+ * - Gradients
+ * - Opacity
+ * - Common Patterns
+ */
+
+/* ============================================
+   1. COLOR FORMATS
+   ============================================ */
+
+/* Named Colors */
+.named-red {
+  color: red;
+}
+
+.named-blue {
+  color: blue;
+}
+
+.named-green {
+  color: green;
+}
+
+/* Hex Colors */
+.hex-color {
+  color: #FF0000; /* Red */
+}
+
+.hex-short {
+  color: #F00; /* Short form: #FF0000 */
+}
+
+.hex-with-alpha {
+  color: #FF000080; /* Red with 50% opacity */
+}
+
+/* RGB Colors */
+.rgb-color {
+  color: rgb(255, 0, 0); /* Red */
+}
+
+.rgb-percentage {
+  color: rgb(100%, 0%, 0%); /* Red */
+}
+
+/* RGBA Colors (with opacity) */
+.rgba-color {
+  color: rgba(255, 0, 0, 0.5); /* Red with 50% opacity */
+}
+
+/* HSL Colors */
+.hsl-color {
+  color: hsl(0, 100%, 50%); /* Red */
+  /* hue (0-360), saturation (0-100%), lightness (0-100%) */
+}
+
+/* HSLA Colors (with opacity) */
+.hsla-color {
+  color: hsla(0, 100%, 50%, 0.5); /* Red with 50% opacity */
+}
+
+/* Current Color */
+.current-color {
+  color: blue;
+  border: 2px solid currentColor; /* Uses current color */
+}
+
+/* ============================================
+   2. BACKGROUND PROPERTIES
+   ============================================ */
+
+/* Background Color */
+.bg-red {
+  background-color: red;
+}
+
+.bg-blue {
+  background-color: #3498db;
+}
+
+.bg-transparent {
+  background-color: transparent;
+}
+
+/* Background Image */
+.bg-image {
+  background-image: url('image.jpg');
+}
+
+.bg-image-multiple {
+  background-image: 
+    url('image1.jpg'),
+    url('image2.jpg');
+}
+
+/* Background Repeat */
+.bg-repeat {
+  background-repeat: repeat; /* Default: tiles */
+}
+
+.bg-no-repeat {
+  background-repeat: no-repeat;
+}
+
+.bg-repeat-x {
+  background-repeat: repeat-x; /* Horizontal only */
+}
+
+.bg-repeat-y {
+  background-repeat: repeat-y; /* Vertical only */
+}
+
+/* Background Position */
+.bg-position-center {
+  background-position: center;
+}
+
+.bg-position-top {
+  background-position: top;
+}
+
+.bg-position-bottom {
+  background-position: bottom;
+}
+
+.bg-position-left {
+  background-position: left;
+}
+
+.bg-position-right {
+  background-position: right;
+}
+
+.bg-position-custom {
+  background-position: 20% 50%; /* x% y% */
+}
+
+.bg-position-px {
+  background-position: 10px 20px; /* x y */
+}
+
+/* Background Size */
+.bg-size-auto {
+  background-size: auto; /* Default */
+}
+
+.bg-size-cover {
+  background-size: cover; /* Covers entire area */
+}
+
+.bg-size-contain {
+  background-size: contain; /* Fits within area */
+}
+
+.bg-size-custom {
+  background-size: 200px 100px; /* width height */
+}
+
+.bg-size-percentage {
+  background-size: 50% 50%; /* width% height% */
+}
+
+/* Background Attachment */
+.bg-attachment-scroll {
+  background-attachment: scroll; /* Default: scrolls with content */
+}
+
+.bg-attachment-fixed {
+  background-attachment: fixed; /* Fixed to viewport */
+}
+
+.bg-attachment-local {
+  background-attachment: local; /* Scrolls with element content */
+}
+
+/* Background Shorthand */
+.bg-shorthand {
+  background: #3498db url('image.jpg') no-repeat center/cover;
+  /* color image repeat position/size */
+}
+
+/* ============================================
+   3. GRADIENTS
+   ============================================ */
+
+/* Linear Gradient */
+.linear-gradient {
+  background: linear-gradient(to right, red, blue);
+}
+
+.linear-gradient-direction {
+  background: linear-gradient(45deg, red, blue);
+}
+
+.linear-gradient-multiple {
+  background: linear-gradient(to right, red, yellow, blue);
+}
+
+.linear-gradient-percentage {
+  background: linear-gradient(to right, red 0%, yellow 50%, blue 100%);
+}
+
+/* Radial Gradient */
+.radial-gradient {
+  background: radial-gradient(circle, red, blue);
+}
+
+.radial-gradient-ellipse {
+  background: radial-gradient(ellipse, red, blue);
+}
+
+.radial-gradient-position {
+  background: radial-gradient(circle at top left, red, blue);
+}
+
+/* Conic Gradient */
+.conic-gradient {
+  background: conic-gradient(red, yellow, blue, red);
+}
+
+.conic-gradient-from {
+  background: conic-gradient(from 45deg, red, yellow, blue);
+}
+
+/* Repeating Gradients */
+.repeating-linear {
+  background: repeating-linear-gradient(45deg, red, red 10px, blue 10px, blue 20px);
+}
+
+.repeating-radial {
+  background: repeating-radial-gradient(circle, red, red 10px, blue 10px, blue 20px);
+}
+
+/* ============================================
+   4. OPACITY
+   ============================================ */
+
+/* Opacity Property */
+.opacity-full {
+  opacity: 1; /* Fully opaque */
+}
+
+.opacity-half {
+  opacity: 0.5; /* 50% transparent */
+}
+
+.opacity-transparent {
+  opacity: 0; /* Fully transparent */
+}
+
+/* Opacity with RGBA/HSLA */
+.opacity-rgba {
+  background-color: rgba(255, 0, 0, 0.5); /* Red with 50% opacity */
+}
+
+.opacity-hsla {
+  background-color: hsla(0, 100%, 50%, 0.5); /* Red with 50% opacity */
+}
+
+/* ============================================
+   5. COMMON PATTERNS
+   ============================================ */
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+              url('hero-image.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  padding: 100px 20px;
+}
+
+/* Card with Gradient */
+.card-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* Overlay */
+.overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+/* Pattern Background */
+.pattern-bg {
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0, 0, 0, 0.1) 10px, rgba(0, 0, 0, 0.1) 20px);
+}
+
+/* Image with Overlay */
+.image-overlay {
+  position: relative;
+  background-image: url('image.jpg');
+  background-size: cover;
+}
+
+.image-overlay::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Colors: named, hex, rgb, rgba, hsl, hsla
+ * 2. Background-color: Solid color background
+ * 3. Background-image: Image or gradient
+ * 4. Background-repeat: Control tiling
+ * 5. Background-position: Control image position
+ * 6. Background-size: Control image size (cover, contain)
+ * 7. Gradients: linear, radial, conic
+ * 8. Opacity: Control transparency (0-1)
+ * 9. RGBA/HSLA: Color with built-in opacity
+ * 10. Background shorthand: Combine properties
+ * 
+ * BEST PRACTICES:
+ * - Use rgba/hsla for transparency
+ * - Use cover for hero images
+ * - Use gradients for modern designs
+ * - Optimize background images
+ * - Use background-attachment: fixed sparingly
+ * 
+ * NEXT STEPS:
+ * - Learn Responsive Design
+ * - Understand Animations
+ * - Master Advanced CSS
+ */

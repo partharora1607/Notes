@@ -1,0 +1,483 @@
+/**
+ * ============================================
+ * CSS POSITIONING - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - Position Property
+ * - Static, Relative, Absolute, Fixed, Sticky
+ * - Z-Index
+ * - Top, Right, Bottom, Left
+ * - Common Positioning Patterns
+ */
+
+/* ============================================
+   1. POSITION PROPERTY
+   ============================================ */
+
+/**
+ * Position Values:
+ * 
+ * - static: Default, normal flow
+ * - relative: Relative to normal position
+ * - absolute: Relative to nearest positioned ancestor
+ * - fixed: Relative to viewport
+ * - sticky: Hybrid of relative and fixed
+ */
+
+/* ============================================
+   2. STATIC POSITIONING
+   ============================================ */
+
+/**
+ * Static (Default):
+ * - Normal document flow
+ * - top, right, bottom, left have no effect
+ * - z-index has no effect
+ */
+
+.static {
+  position: static; /* Default */
+}
+
+/* ============================================
+   3. RELATIVE POSITIONING
+   ============================================ */
+
+/**
+ * Relative:
+ * - Positioned relative to its normal position
+ * - Original space is preserved
+ * - Can use top, right, bottom, left
+ * - Other elements don't move
+ */
+
+.relative {
+  position: relative;
+}
+
+.relative-offset {
+  position: relative;
+  top: 20px;    /* Move down 20px from normal position */
+  left: 30px;   /* Move right 30px from normal position */
+}
+
+.relative-negative {
+  position: relative;
+  top: -10px;  /* Move up 10px */
+  left: -20px; /* Move left 20px */
+}
+
+/* ============================================
+   4. ABSOLUTE POSITIONING
+   ============================================ */
+
+/**
+ * Absolute:
+ * - Removed from normal flow
+ * - Positioned relative to nearest positioned ancestor
+ * - If no positioned ancestor, relative to document body
+ * - Other elements act as if it doesn't exist
+ */
+
+.absolute {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.absolute-centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Perfect centering */
+}
+
+.absolute-fill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0; /* Fills parent */
+}
+
+/* Parent must be positioned for absolute child */
+.positioned-parent {
+  position: relative; /* Creates positioning context */
+}
+
+.absolute-child {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* ============================================
+   5. FIXED POSITIONING
+   ============================================ */
+
+/**
+ * Fixed:
+ * - Relative to viewport (browser window)
+ * - Stays in same position when scrolling
+ * - Removed from normal flow
+ * - Common for headers, footers, modals
+ */
+
+.fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #333;
+  color: white;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.fixed-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #333;
+  color: white;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.fixed-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  background-color: #f0f0f0;
+}
+
+/* ============================================
+   6. STICKY POSITIONING
+   ============================================ */
+
+/**
+ * Sticky:
+ * - Hybrid of relative and fixed
+ * - Acts like relative until scroll threshold
+ * - Then acts like fixed
+ * - Must specify top, right, bottom, or left
+ */
+
+.sticky {
+  position: sticky;
+  top: 0; /* Sticks when scrolled to top */
+  background-color: white;
+  z-index: 100;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  background-color: #333;
+  color: white;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.sticky-sidebar {
+  position: sticky;
+  top: 20px; /* Sticks 20px from top */
+  align-self: start;
+}
+
+/* ============================================
+   7. Z-INDEX
+   ============================================ */
+
+/**
+ * Z-Index:
+ * - Controls stacking order
+ * - Higher values appear on top
+ * - Only works on positioned elements
+ * - Default is auto (0)
+ */
+
+.z-index-low {
+  position: relative;
+  z-index: 1;
+}
+
+.z-index-medium {
+  position: relative;
+  z-index: 10;
+}
+
+.z-index-high {
+  position: relative;
+  z-index: 100;
+}
+
+.z-index-negative {
+  position: relative;
+  z-index: -1; /* Behind normal flow */
+}
+
+/* Stacking Context */
+.stacking-context {
+  position: relative;
+  z-index: 1; /* Creates new stacking context */
+}
+
+.stacking-context-child {
+  position: absolute;
+  z-index: 100; /* Only within parent's context */
+}
+
+/* ============================================
+   8. TOP, RIGHT, BOTTOM, LEFT
+   ============================================ */
+
+/**
+ * Offset Properties:
+ * - top: Distance from top
+ * - right: Distance from right
+ * - bottom: Distance from bottom
+ * - left: Distance from left
+ * 
+ * Can use: px, %, em, rem, vh, vw, auto
+ */
+
+.offset-all {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  bottom: 30px;
+  left: 40px;
+}
+
+.offset-percentage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.offset-viewport {
+  position: fixed;
+  top: 10vh;
+  left: 10vw;
+}
+
+/* ============================================
+   9. COMMON PATTERNS
+   ============================================ */
+
+/* Centering with Absolute */
+.absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  z-index: 1000;
+  max-width: 500px;
+  width: 90%;
+}
+
+/* Tooltip */
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 1000;
+}
+
+.tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #333;
+}
+
+/* Badge/Notification */
+.badge-container {
+  position: relative;
+  display: inline-block;
+}
+
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  z-index: 10;
+}
+
+/* Sticky Navigation */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+/* Fixed Sidebar with Content */
+.layout-with-fixed-sidebar {
+  display: flex;
+}
+
+.fixed-sidebar-layout {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background-color: #f0f0f0;
+}
+
+.content-with-sidebar {
+  margin-left: 250px; /* Space for fixed sidebar */
+  padding: 20px;
+}
+
+/* ============================================
+   10. ADVANCED PATTERNS
+   ============================================ */
+
+/* Dropdown Menu */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+  z-index: 1000;
+  display: none;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Floating Action Button */
+.fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  cursor: pointer;
+}
+
+/* Progress Bar */
+.progress-container {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  background-color: #f0f0f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: #3498db;
+  width: 50%; /* Adjust for progress */
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Static: Default, normal flow
+ * 2. Relative: Offset from normal position, space preserved
+ * 3. Absolute: Relative to positioned ancestor, removed from flow
+ * 4. Fixed: Relative to viewport, stays on scroll
+ * 5. Sticky: Hybrid, sticks at threshold
+ * 6. Z-index: Controls stacking order
+ * 7. Top/Right/Bottom/Left: Offset properties
+ * 8. Positioning context: Parent must be positioned for absolute
+ * 
+ * BEST PRACTICES:
+ * - Use relative for offsetting elements
+ * - Use absolute for overlays, tooltips
+ * - Use fixed for headers, footers, modals
+ * - Use sticky for navigation, sidebars
+ * - Use z-index carefully (keep it low)
+ * - Create positioning context with relative parent
+ * 
+ * NEXT STEPS:
+ * - Learn Typography
+ * - Understand Colors & Backgrounds
+ * - Master Responsive Design
+ */

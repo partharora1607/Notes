@@ -1,0 +1,216 @@
+/**
+ * ============================================
+ * ADVANCED LAYOUTS - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - Complex Grid Layouts
+ * - Advanced Flexbox Patterns
+ * - Multi-column Layout
+ * - Aspect Ratio
+ * - Container Queries
+ * - Modern Layout Techniques
+ */
+
+/* ============================================
+   1. COMPLEX GRID LAYOUTS
+   ============================================ */
+
+/* Magazine Layout */
+.magazine-layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 20px;
+}
+
+.magazine-header {
+  grid-column: 1 / -1;
+}
+
+.magazine-featured {
+  grid-column: 1 / 8;
+  grid-row: span 2;
+}
+
+.magazine-sidebar {
+  grid-column: 9 / -1;
+}
+
+/* Dashboard Layout */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 60px 1fr;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main";
+  min-height: 100vh;
+}
+
+/* Asymmetric Grid */
+.asymmetric-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 20px;
+}
+
+/* ============================================
+   2. ADVANCED FLEXBOX PATTERNS
+   ============================================ */
+
+/* Sticky Footer */
+.sticky-footer-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.sticky-footer-content {
+  flex: 1;
+}
+
+/* Equal Height Columns */
+.equal-height {
+  display: flex;
+}
+
+.equal-height > * {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Flexbox Grid */
+.flexbox-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.flexbox-grid-item {
+  flex: 1 1 300px; /* Grow, shrink, min 300px */
+}
+
+/* ============================================
+   3. MULTI-COLUMN LAYOUT
+   ============================================ */
+
+/* Multi-column Text */
+.multi-column {
+  column-count: 3;
+  column-gap: 20px;
+  column-rule: 1px solid #ddd;
+}
+
+.multi-column-responsive {
+  column-count: 1;
+}
+
+@media (min-width: 768px) {
+  .multi-column-responsive {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .multi-column-responsive {
+    column-count: 3;
+  }
+}
+
+/* Column Span */
+.column-span {
+  column-span: all; /* Spans all columns */
+}
+
+/* ============================================
+   4. ASPECT RATIO
+   ============================================ */
+
+/* Aspect Ratio Container */
+.aspect-ratio-16-9 {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.aspect-ratio-1-1 {
+  aspect-ratio: 1 / 1; /* Square */
+}
+
+.aspect-ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+/* Responsive Aspect Ratio */
+.responsive-aspect {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* ============================================
+   5. CONTAINER QUERIES (Modern)
+   ============================================ */
+
+/* Container Query */
+@container (min-width: 500px) {
+  .container-responsive {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.container-parent {
+  container-type: inline-size;
+}
+
+/* ============================================
+   6. MODERN LAYOUT TECHNIQUES
+   ============================================ */
+
+/* CSS Subgrid (Modern) */
+.subgrid-parent {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.subgrid-child {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: span 2;
+}
+
+/* Intrinsic Sizing */
+.intrinsic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Complex Grid: Multiple areas, spanning
+ * 2. Advanced Flexbox: Sticky footer, equal heights
+ * 3. Multi-column: Text layout
+ * 4. Aspect Ratio: Maintain proportions
+ * 5. Container Queries: Component-level responsive
+ * 6. Subgrid: Inherit parent grid
+ * 7. Intrinsic Sizing: Flexible sizing
+ * 
+ * BEST PRACTICES:
+ * - Use Grid for complex layouts
+ * - Use Flexbox for components
+ * - Use aspect-ratio for media
+ * - Test on multiple devices
+ * - Keep layouts maintainable
+ * 
+ * NEXT STEPS:
+ * - Practice building layouts
+ * - Learn CSS Best Practices
+ */

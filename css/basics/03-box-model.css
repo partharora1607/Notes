@@ -1,0 +1,455 @@
+/**
+ * ============================================
+ * CSS BOX MODEL - DEEP DIVE
+ * ============================================
+ * 
+ * This file covers:
+ * - Box Model Components
+ * - Width and Height
+ * - Margin
+ * - Padding
+ * - Border
+ * - Box-Sizing
+ * - Overflow
+ */
+
+/* ============================================
+   1. BOX MODEL COMPONENTS
+   ============================================ */
+
+/**
+ * Box Model Structure (from inside to outside):
+ * 
+ * 1. CONTENT: Actual content (text, images)
+ * 2. PADDING: Space between content and border
+ * 3. BORDER: Border around padding
+ * 4. MARGIN: Space outside border
+ * 
+ * Total Width = width + padding-left + padding-right + border-left + border-right + margin-left + margin-right
+ * Total Height = height + padding-top + padding-bottom + border-top + border-bottom + margin-top + margin-bottom
+ */
+
+.box-model {
+  width: 200px;        /* Content width */
+  height: 100px;       /* Content height */
+  padding: 20px;       /* Space inside */
+  border: 5px solid black; /* Border */
+  margin: 10px;        /* Space outside */
+}
+
+/* ============================================
+   2. WIDTH AND HEIGHT
+   ============================================ */
+
+/* Fixed Width and Height */
+.fixed-size {
+  width: 300px;
+  height: 200px;
+}
+
+/* Percentage Width (relative to parent) */
+.percentage-width {
+  width: 50%;
+  height: 100px;
+}
+
+/* Viewport Units */
+.viewport-size {
+  width: 50vw;  /* 50% of viewport width */
+  height: 50vh; /* 50% of viewport height */
+}
+
+/* Min and Max Width/Height */
+.min-max-size {
+  min-width: 200px;
+  max-width: 800px;
+  min-height: 100px;
+  max-height: 500px;
+}
+
+/* Auto Width/Height */
+.auto-size {
+  width: auto;  /* Default, content determines width */
+  height: auto; /* Default, content determines height */
+}
+
+/* ============================================
+   3. MARGIN
+   ============================================ */
+
+/**
+ * Margin: Space outside the border
+ * - Creates space between elements
+ * - Can be negative
+ * - Collapses with adjacent margins
+ */
+
+/* All Sides Same */
+.margin-all {
+  margin: 20px; /* All sides: 20px */
+}
+
+/* Vertical and Horizontal */
+.margin-shorthand {
+  margin: 20px 40px; /* top/bottom: 20px, left/right: 40px */
+}
+
+/* Individual Sides */
+.margin-individual {
+  margin-top: 10px;
+  margin-right: 20px;
+  margin-bottom: 30px;
+  margin-left: 40px;
+}
+
+/* Four Values (top, right, bottom, left) */
+.margin-four {
+  margin: 10px 20px 30px 40px; /* top, right, bottom, left */
+}
+
+/* Auto Margin (centering) */
+.margin-auto {
+  margin: 0 auto; /* Centers horizontally */
+  width: 300px;
+}
+
+/* Negative Margin */
+.negative-margin {
+  margin: -10px; /* Can overlap elements */
+}
+
+/* Margin Collapse */
+.margin-collapse-parent {
+  margin-bottom: 20px;
+}
+
+.margin-collapse-child {
+  margin-top: 30px;
+  /* Total margin between them: 30px (not 50px) - collapses! */
+}
+
+/* ============================================
+   4. PADDING
+   ============================================ */
+
+/**
+ * Padding: Space inside the border
+ * - Creates space between content and border
+ * - Cannot be negative
+ * - Background color extends into padding
+ */
+
+/* All Sides Same */
+.padding-all {
+  padding: 20px; /* All sides: 20px */
+}
+
+/* Vertical and Horizontal */
+.padding-shorthand {
+  padding: 20px 40px; /* top/bottom: 20px, left/right: 40px */
+}
+
+/* Individual Sides */
+.padding-individual {
+  padding-top: 10px;
+  padding-right: 20px;
+  padding-bottom: 30px;
+  padding-left: 40px;
+}
+
+/* Four Values (top, right, bottom, left) */
+.padding-four {
+  padding: 10px 20px 30px 40px; /* top, right, bottom, left */
+}
+
+/* Percentage Padding (relative to width) */
+.padding-percentage {
+  padding: 10%; /* 10% of parent's width (all sides) */
+}
+
+/* ============================================
+   5. BORDER
+   ============================================ */
+
+/**
+ * Border: Line around padding
+ * - Has width, style, and color
+ * - Takes up space (adds to total size)
+ */
+
+/* Border Shorthand */
+.border-shorthand {
+  border: 2px solid black;
+  /* width style color */
+}
+
+/* Individual Properties */
+.border-individual {
+  border-width: 2px;
+  border-style: solid;
+  border-color: black;
+}
+
+/* Individual Sides */
+.border-sides {
+  border-top: 2px solid red;
+  border-right: 3px dashed blue;
+  border-bottom: 4px dotted green;
+  border-left: 1px solid black;
+}
+
+/* Border Styles */
+.border-solid {
+  border: 2px solid black;
+}
+
+.border-dashed {
+  border: 2px dashed black;
+}
+
+.border-dotted {
+  border: 2px dotted black;
+}
+
+.border-double {
+  border: 4px double black;
+}
+
+.border-groove {
+  border: 4px groove gray;
+}
+
+.border-ridge {
+  border: 4px ridge gray;
+}
+
+.border-inset {
+  border: 4px inset gray;
+}
+
+.border-outset {
+  border: 4px outset gray;
+}
+
+.border-none {
+  border: none;
+}
+
+/* Border Radius (rounded corners) */
+.border-radius {
+  border-radius: 10px; /* All corners */
+}
+
+.border-radius-individual {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 30px;
+  border-bottom-left-radius: 40px;
+}
+
+.border-radius-shorthand {
+  border-radius: 10px 20px 30px 40px; /* top-left, top-right, bottom-right, bottom-left */
+}
+
+.border-radius-circle {
+  border-radius: 50%; /* Perfect circle */
+}
+
+/* ============================================
+   6. BOX-SIZING
+   ============================================ */
+
+/**
+ * Box-Sizing Property:
+ * 
+ * content-box (default):
+ * - width/height = content only
+ * - padding and border ADD to total size
+ * 
+ * border-box:
+ * - width/height = content + padding + border
+ * - padding and border INCLUDED in total size
+ */
+
+/* Content Box (Default) */
+.content-box {
+  box-sizing: content-box;
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+  /* Total width = 200 + 40 + 10 = 250px */
+}
+
+/* Border Box (Recommended) */
+.border-box {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+  /* Total width = 200px (includes padding and border) */
+}
+
+/* Universal Border Box (Common Practice) */
+* {
+  box-sizing: border-box;
+}
+
+/* ============================================
+   7. OVERFLOW
+   ============================================ */
+
+/**
+ * Overflow: What happens when content exceeds container
+ */
+
+/* Visible (Default) */
+.overflow-visible {
+  overflow: visible; /* Content spills out */
+  width: 200px;
+  height: 100px;
+}
+
+/* Hidden */
+.overflow-hidden {
+  overflow: hidden; /* Content is clipped */
+  width: 200px;
+  height: 100px;
+}
+
+/* Scroll */
+.overflow-scroll {
+  overflow: scroll; /* Always shows scrollbars */
+  width: 200px;
+  height: 100px;
+}
+
+/* Auto */
+.overflow-auto {
+  overflow: auto; /* Shows scrollbars only when needed */
+  width: 200px;
+  height: 100px;
+}
+
+/* Individual Axes */
+.overflow-x {
+  overflow-x: hidden; /* Horizontal only */
+  overflow-y: auto;    /* Vertical only */
+}
+
+/* ============================================
+   8. PRACTICAL EXAMPLES
+   ============================================ */
+
+/* Card Component */
+.card {
+  box-sizing: border-box;
+  width: 300px;
+  padding: 20px;
+  margin: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Button with Padding */
+.button {
+  box-sizing: border-box;
+  padding: 10px 20px;
+  margin: 5px;
+  border: 2px solid #3498db;
+  border-radius: 4px;
+  background-color: #3498db;
+  color: white;
+}
+
+/* Container with Centered Content */
+.container {
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto; /* Centers horizontally */
+  padding: 20px;
+}
+
+/* Image Container */
+.image-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Flex Container with Margin */
+.flex-container {
+  display: flex;
+  gap: 20px; /* Modern way to add space between flex items */
+  padding: 20px;
+  margin: 20px 0;
+}
+
+/* ============================================
+   9. COMMON PATTERNS
+   ============================================ */
+
+/* Reset Margins and Padding */
+.reset-box {
+  margin: 0;
+  padding: 0;
+}
+
+/* Equal Spacing */
+.equal-spacing {
+  padding: 20px;
+  margin: 20px;
+}
+
+/* Asymmetric Spacing */
+.asymmetric-spacing {
+  padding: 10px 30px;
+  margin: 5px 15px;
+}
+
+/* No Border but Visual Border (using box-shadow) */
+.shadow-border {
+  box-shadow: 0 0 0 1px #ddd;
+  /* Doesn't affect box model calculations */
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+/**
+ * KEY TAKEAWAYS:
+ * 
+ * 1. Box Model: Content → Padding → Border → Margin
+ * 2. Width/Height: Control content size
+ * 3. Margin: Space outside (collapses)
+ * 4. Padding: Space inside (background extends)
+ * 5. Border: Line around padding (takes space)
+ * 6. Box-Sizing: border-box is usually preferred
+ * 7. Overflow: Controls content that exceeds container
+ * 8. Total Size = width + padding + border + margin (content-box)
+ * 9. Total Size = width (border-box, includes padding and border)
+ * 
+ * BEST PRACTICES:
+ * - Use box-sizing: border-box globally
+ * - Use margin for spacing between elements
+ * - Use padding for spacing inside elements
+ * - Use border-radius for rounded corners
+ * - Use overflow: hidden to contain content
+ * - Use margin: auto for centering
+ * 
+ * NEXT STEPS:
+ * - Learn Flexbox for layout
+ * - Understand CSS Grid
+ * - Master Positioning
+ */
