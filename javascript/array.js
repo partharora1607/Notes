@@ -145,13 +145,13 @@ console.log('Sliced:', sliced); // [2, 3, 4]
 console.log('Original:', sliceArr); // [1, 2, 3, 4, 5] (unchanged)
 
 // concat() - Combine arrays (non-mutating)
-const arr1 = [1, 2, 3];
-const arr2 = [4, 5, 6];
-const combined = arr1.concat(arr2);
+const concatArr1 = [1, 2, 3];
+const concatArr2 = [4, 5, 6];
+const combined = concatArr1.concat(concatArr2);
 console.log('Combined:', combined); // [1, 2, 3, 4, 5, 6]
 
 // Spread operator for concatenation
-const spreadCombined = [...arr1, ...arr2];
+const spreadCombined = [...concatArr1, ...concatArr2];
 console.log('Spread combined:', spreadCombined);
 
 // flat() - Flatten nested arrays
